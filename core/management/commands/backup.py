@@ -25,7 +25,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, **opts):
         if connection.vendor != "sqlite":
-            raise CommandError("Bu komut SQLite içindir. PostgreSQL için pg_dump kullanın (bkz. scripts/backup.sh).")
+            raise CommandError("Bu komut SQLite içindir. PostgreSQL için pg_dump kullanın.")
 
         base = Path(opts["output_dir"] or settings.DYS_BACKUP_DIR)
         stamp = timezone.localtime().strftime("%Y%m%d_%H%M%S")

@@ -98,8 +98,9 @@ flowchart LR
 | `yedekle.bat` | Veritabanının tutarlı kopyasını ve belgelerin zip arşivini `yedekler\` altına alır (son 10 yedek tutulur) |
 | `.env` | Gizli anahtar, izinli adresler, port, yükleme sınırı vb. Kod içinde gizli bilgi bulunmaz |
 
-Kurum genelinde kullanım için isteğe bağlı alternatif: `docker-compose.yml` ile PostgreSQL +
-uygulama konteynerleri (bkz. docs/01 – 1.4).
+Kurum genelinde kullanım için isteğe bağlı alternatif: veritabanı olarak PostgreSQL
+(bkz. docs/01 – 1.4). Arayüz kütüphaneleri (Bootstrap, Bootstrap Icons) `static\vendor\` altında
+projeyle birlikte gelir; sistem çalışırken dış ağa hiçbir istek yapmaz.
 
 ## 3.4 İstek akışı: belge yükleme
 

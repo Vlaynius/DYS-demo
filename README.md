@@ -5,7 +5,7 @@ saklanması, sınıflandırılması, sürümlenmesi, aranması, arşivlenmesi ve
 erişimini sağlayan web uygulaması.
 
 **Teknolojiler:** Python 3.12+ · Django 5.2 LTS · SQLite · Waitress · Bootstrap 5 · Windows
-(isteğe bağlı: PostgreSQL 16, Docker)
+(isteğe bağlı: PostgreSQL 16)
 
 **Son test:** 09.12.2026, Windows 11 / Python 3.15.3: 111/111 test başarılı, kod kapsamı %96
 (ayrıntı: [docs/06-test-plani.md](docs/06-test-plani.md)).
@@ -25,9 +25,10 @@ erişimini sağlayan web uygulaması.
 
 **Gereksinim:** Python 3.12 veya üzeri ([python.org](https://www.python.org/downloads/);
 kurulumda "Add python.exe to PATH" işaretlenmeli). Kurulum sırasında paket indirmek için
-internet bağlantısı gerekir.
+internet bağlantısı gerekir; kurulumdan sonra sistem internetsiz çalışır.
 
-1. Proje klasörünü hedef bilgisayara kopyalayın.
+1. Projeyi hedef bilgisayara alın: boş bir klasörde `git clone <depo-adresi> .` ya da
+   GitHub'dan **Code → Download ZIP** ile indirip açın.
 2. **`kur.bat`** dosyasına çift tıklayın. Betik şunları yapar:
    - Python sürümünü kontrol eder, `.venv` sanal ortamını oluşturur, paketleri kurar
    - Rastgele gizli anahtar ve bilgisayarın IP adresleriyle `.env` dosyasını oluşturur
@@ -101,18 +102,14 @@ Düzenli yedek için `yedekle.bat` Windows Görev Zamanlayıcı'ya günlük gör
 
 ## Kapalı ağda kullanım
 
-Arayüz Bootstrap'i `cdn.jsdelivr.net` üzerinden yükler. İnternet erişimi olmayan bir ağda
-`bootstrap.min.css`, `bootstrap.bundle.min.js` ve `bootstrap-icons` dosyalarını `static\vendor\`
-altına koyup `templates\base.html` içindeki bağlantıları `{% static %}` ile değiştirin.
+Arayüz kütüphaneleri (Bootstrap 5.3.3, Bootstrap Icons 1.11.3; MIT lisanslı) projeyle birlikte
+`static\vendor\` altında gelir. Kurulum tamamlandıktan sonra internet bağlantısı gerekmez.
 
-## İsteğe bağlı: PostgreSQL / Docker
+## İsteğe bağlı: PostgreSQL
 
-- **PostgreSQL:** `.venv\Scripts\pip install -r requirements-postgres.txt`, ardından `.env`
-  dosyasına `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` ekleyip
-  `.venv\Scripts\python.exe manage.py migrate` çalıştırın.
-- **Docker:** `.env.example` dosyasını `.env` olarak kopyalayıp düzenleyin, ardından
-  `docker compose up -d --build` komutunu çalıştırın. Bu yöntem hazırlanmış ancak bu
-  çalışmada test edilmemiştir.
+`.venv\Scripts\pip install -r requirements-postgres.txt`, ardından `.env` dosyasına
+`POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` ekleyip
+`.venv\Scripts\python.exe manage.py migrate` çalıştırın.
 
 ## Proje yapısı
 
@@ -124,8 +121,8 @@ documents/     Belge, sürüm, kategori, etiket; yetki kuralları; Türkçe aram
 audit/         İşlem kayıtları (denetim izi), birim kapsamı, CSV dışa aktarma
 analytics/     Yönetim raporları (göstergeler, grafikler)
 templates/     HTML şablonları
-static/        CSS
-scripts/       PowerShell kurulum/çalıştırma betikleri, test raporu üreticisi, Docker betikleri
+static/        CSS, JavaScript, arayüz kütüphaneleri (vendor/)
+scripts/       PowerShell kurulum/çalıştırma betikleri, test raporu üreticisi
 docs/          Tez dokümanları
 data/          Veritabanı ve belgeler (kurulumdan sonra oluşur)
 yedekler/      Yedekler (yedekle.bat sonrası oluşur)

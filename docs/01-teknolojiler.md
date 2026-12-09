@@ -14,7 +14,7 @@
 | İkon seti | Bootstrap Icons | 1.11 | Dosya türü ve işlem ikonları |
 | Kurulum/işletim | PowerShell + .bat betikleri | Windows PowerShell 5.1 | Tek tıkla kurulum, çalıştırma, test, yedekleme |
 | Test | Django TestCase (unittest) + coverage.py | coverage 7.18 | Birim/entegrasyon testleri ve kod kapsamı ölçümü |
-| İsteğe bağlı | PostgreSQL 16, Docker | – | Kurumsal ölçekte kullanım için hazır yapılandırma (bkz. 1.4) |
+| İsteğe bağlı | PostgreSQL 16 | – | Kurumsal ölçekte kullanım için hazır yapılandırma (bkz. 1.4) |
 
 ## 1.2 Seçim gerekçeleri
 
@@ -37,7 +37,7 @@
 
 **Docker yerine doğrudan Windows**
 - Hedef makinede sanallaştırma, Docker Desktop lisans/ayar gereksinimleri ve konteyner bilgisi gerekmez. Kurulum `kur.bat` ile tek adımdır.
-- Docker yapılandırması proje içinde isteğe bağlı olarak korunmuştur.
+- İlk tasarımdaki Docker yapılandırması, test edilmeyen ve bakımı gereken ikinci bir kurulum yolu oluşturduğu için projeden çıkarılmıştır (bkz. P3).
 
 **Sunucu tarafı şablonlar (SPA yerine)**
 - Ayrı bir React/Vue projesi gerektirmez; tek kod tabanı, daha az karmaşıklık.
@@ -63,9 +63,6 @@ kullanıcı için yeterlidir. Kurum genelinde yüzlerce eşzamanlı kullanıcı 
 1. PostgreSQL kurulur, `pip install -r requirements-postgres.txt` çalıştırılır.
 2. `.env` dosyasına `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST` eklenir.
 3. `python manage.py migrate` ile şema oluşturulur; mevcut veriler `dumpdata`/`loaddata` ile taşınır.
-
-Alternatif olarak proje içindeki `docker-compose.yml` ile PostgreSQL'li kurulum tek komutla yapılabilir.
-
 ## 1.5 Geliştirme ve test ortamı
 
 | Bilgi | Değer |
@@ -74,7 +71,7 @@ Alternatif olarak proje içindeki `docker-compose.yml` ile PostgreSQL'li kurulum
 | İşlemci | AMD64 Family 25 (AMD Ryzen) |
 | Python / Django / SQLite | 3.15.3 / 5.2.20 / 3.53.4 |
 | Tarayıcı desteği | Güncel Chrome, Edge, Firefox, Safari |
-| Ağ gereksinimi | Kurulumda paket indirmek için internet; arayüz Bootstrap'i CDN'den yükler (kapalı ağ için bkz. README) |
+| Ağ gereksinimi | Yalnızca kurulumda paket indirmek için internet; arayüz kütüphaneleri projeyle birlikte gelir, çalışırken internet gerekmez |
 
 > Not: Django 5.2'nin resmî olarak desteklediği en yeni Python sürümü 3.14'tür. Sistem Python
 > 3.15.3 üzerinde 91 otomatik testin tamamını geçmiştir; yine de hedef makinede Python 3.12–3.14
