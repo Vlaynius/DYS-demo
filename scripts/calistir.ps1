@@ -15,6 +15,12 @@ if (Test-Path $EnvFile) {
     if ($line) { $Port = [int](($line -split "=", 2)[1].Trim()) }
 }
 
+# Statik dosyalar (CSS, JS, Bootstrap) staticfiles\ klasöründen sunulur. Bu klasör depoya girmez;
+# "git pull" sonrası kur.bat atlansa bile arayüzün bozulmaması için her başlatmada güncellenir
+# (yalnızca değişen dosyalar kopyalanır, birkaç saniye sürer).
+& $VenvPy manage.py collectstatic --noinput --verbosity 0
+if ($LASTEXITCODE -ne 0) { Write-Host "Statik dosyalar hazırlanamadı (collectstatic)." -ForegroundColor Red; exit 1 }
+
 Write-Host "DYS başlatılıyor..." -ForegroundColor Cyan
 Write-Host "  Bu bilgisayardan : http://localhost:$Port"
 try {
