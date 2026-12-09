@@ -1,0 +1,41 @@
+.stat-card .display-6 { font-weight: 600; }
+.table td, .table th { vertical-align: middle; }
+.doc-title { font-weight: 500; }
+.preview-frame { width: 100%; height: 70vh; border: 1px solid var(--bs-border-color); border-radius: .375rem; background: #fff; }
+.preview-image { max-width: 100%; max-height: 70vh; border: 1px solid var(--bs-border-color); border-radius: .375rem; }
+.category-indent { display: inline-block; }
+.login-wrapper { min-height: 80vh; }
+.dropzone { border: 2px dashed var(--bs-border-color); border-radius: .5rem; padding: 1.5rem 1rem; text-align: center; cursor: pointer; background: var(--bs-tertiary-bg); transition: background-color .15s, border-color .15s; }
+.dropzone:hover, .dropzone:focus { border-color: var(--bs-primary); outline: none; }
+.dropzone.is-dragover { border-color: var(--bs-primary); background: var(--bs-primary-bg-subtle); }
+.dropzone.has-file { border-style: solid; border-color: var(--bs-success); }
+.dropzone.is-invalid { border-color: var(--bs-danger); }
+.dropzone-icon { font-size: 2rem; color: var(--bs-primary); }
+.dropzone-file { margin-top: .5rem; word-break: break-all; }
+/* --- İşlem kaydı ayrıntıları --- */
+.audit-details { font-size: .8rem; word-break: break-word; max-width: 32rem; }
+
+/* --- Raporlar: tek renkli (mavi) seriler, ince işaretler, sönük eksen --- */
+:root { --chart-series: #257de0; --chart-ink-2: #666666; --chart-grid: #e6e6e6; }
+.bar-chart-plot { display: flex; align-items: flex-end; gap: 2px; height: 160px; border-bottom: 1px solid var(--chart-grid); }
+.bar-slot { flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: default; outline: none; }
+.bar-slot:hover, .bar-slot:focus { background: rgba(37, 125, 224, .06); }
+.bar { width: 100%; max-width: 28px; margin: 0 auto; background: var(--chart-series); border-radius: 4px 4px 0 0; min-height: 0; }
+.bar-chart-axis { display: flex; gap: 2px; }
+.bar-label { flex: 1; font-size: .7rem; color: var(--chart-ink-2); text-align: center; white-space: nowrap; overflow: visible; }
+.hbar-row { display: flex; align-items: center; gap: .5rem; margin-bottom: .35rem; font-size: .85rem; outline: none; }
+.hbar-label { width: 40%; }
+.hbar-track { flex: 1; height: 10px; }
+.hbar { height: 100%; background: var(--chart-series); border-radius: 0 4px 4px 0; min-width: 2px; }
+.hbar-value { width: 3.5rem; text-align: right; font-variant-numeric: tabular-nums; }
+.heatmap-row { display: flex; gap: 2px; margin-bottom: 2px; align-items: center; }
+.heatmap-label { width: 2.2rem; font-size: .72rem; color: var(--chart-ink-2); }
+.heatmap-cell { flex: 1; aspect-ratio: 1 / 1; max-height: 22px; border-radius: 3px; outline: none; }
+.heatmap-cell:hover, .heatmap-cell:focus { box-shadow: 0 0 0 2px #fff, 0 0 0 3px #191919; }
+.heatmap-hour { flex: 1; font-size: .65rem; color: var(--chart-ink-2); }
+.heatmap-swatch { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
+.chart-tooltip { position: fixed; z-index: 1080; pointer-events: none; background: #191919; color: #efefef; font-size: .78rem; padding: .3rem .5rem; border-radius: .3rem; white-space: nowrap; }
+.status-critical { color: #dc3c3d; }
+.status-serious { color: #f18a59; }
+.status-warning { color: #fbb315; }
+.font-monospace-sm { font-family: var(--bs-font-monospace); font-size: .8rem; word-break: break-all; }

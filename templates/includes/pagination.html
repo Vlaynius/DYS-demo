@@ -1,0 +1,16 @@
+{% load dys_tags %}
+{% if page_obj.paginator.num_pages > 1 %}
+<nav aria-label="Sayfalama">
+  <ul class="pagination pagination-sm justify-content-center mb-0">
+    {% if page_obj.has_previous %}
+      <li class="page-item"><a class="page-link" href="?{% url_replace page=1 %}">&laquo;</a></li>
+      <li class="page-item"><a class="page-link" href="?{% url_replace page=page_obj.previous_page_number %}">Önceki</a></li>
+    {% endif %}
+    <li class="page-item disabled"><span class="page-link">Sayfa {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}
+      <li class="page-item"><a class="page-link" href="?{% url_replace page=page_obj.next_page_number %}">Sonraki</a></li>
+      <li class="page-item"><a class="page-link" href="?{% url_replace page=page_obj.paginator.num_pages %}">&raquo;</a></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}

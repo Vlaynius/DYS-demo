@@ -1,0 +1,22 @@
+{# Tek serili aylık çubuk grafik. Değişken: chart (bars, max, total), unit #}
+{# CSS değerleri unlocalize ile yazılır: Türkçe yerelleştirme "100,0" üretir, CSS bunu geçersiz sayar. #}
+{% load l10n %}
+<div class="bar-chart" role="img" aria-label="{{ title }}: son 12 ayda toplam {{ chart.total }} {{ unit }}">
+  <div class="bar-chart-plot">
+    {% for b in chart.bars %}
+    <div class="bar-slot" data-tip="{{ b.full_label }}: {{ b.value }} {{ unit }}" tabindex="0">
+      <div class="bar" style="height: {{ b.height|unlocalize }}%"></div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="bar-chart-axis">
+    {% for b in chart.bars %}<div class="bar-label">{% if forloop.counter0|divisibleby:2 or forloop.last %}{{ b.label }}{% endif %}</div>{% endfor %}
+  </div>
+</div>
+<details class="mt-2 small">
+  <summary class="text-muted">Tablo olarak göster</summary>
+  <table class="table table-sm mb-0 mt-1">
+    <thead><tr><th>Ay</th><th class="text-end">{{ unit|capfirst }}</th></tr></thead>
+    <tbody>{% for b in chart.bars %}<tr><td>{{ b.full_label }}</td><td class="text-end">{{ b.value }}</td></tr>{% endfor %}</tbody>
+  </table>
+</details>

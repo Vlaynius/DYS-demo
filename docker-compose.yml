@@ -1,0 +1,35 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-dys}
+      POSTGRES_USER: ${POSTGRES_USER:-dys}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD .env dosyasinda tanimlanmalidir}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db
+      DYS_MEDIA_ROOT: /app/media
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${DYS_PORT:-8000}:8000"
+    volumes:
+      - media_data:/app/media
+      - ./reports:/app/reports
+
+volumes:
+  pg_data:
+  media_data:

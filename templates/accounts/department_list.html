@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Birimler{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Birimler</h1>
+  <a class="btn btn-primary btn-sm" href="{% url 'accounts:department_create' %}"><i class="bi bi-plus"></i> Yeni birim</a>
+</div>
+<div class="card shadow-sm">
+  <table class="table table-hover mb-0">
+    <thead class="table-light"><tr><th>Kod</th><th>Birim adı</th><th>Kullanıcı sayısı</th><th>Durum</th><th></th></tr></thead>
+    <tbody>
+    {% for d in departments %}
+      <tr>
+        <td><code>{{ d.code }}</code></td>
+        <td>{{ d.name }}</td>
+        <td>{{ d.user_count }}</td>
+        <td>{% if d.is_active %}<span class="badge text-bg-success">Aktif</span>{% else %}<span class="badge text-bg-secondary">Pasif</span>{% endif %}</td>
+        <td class="text-end"><a class="btn btn-sm btn-outline-secondary" href="{% url 'accounts:department_edit' d.pk %}">Düzenle</a></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5" class="text-center text-muted py-4">Henüz birim tanımlanmamış.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

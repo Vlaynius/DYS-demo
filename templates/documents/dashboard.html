@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load dys_tags %}
+{% block title %}Panel - {{ dys_app_name }}{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Hoş geldiniz, {{ user }}</h1>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3"><div class="card stat-card shadow-sm"><div class="card-body">
+    <div class="text-muted small">Aktif belgeler</div><div class="display-6">{{ stats.active }}</div>
+    <a class="small" href="{% url 'documents:list' %}">Listele</a></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat-card shadow-sm"><div class="card-body">
+    <div class="text-muted small">Arşivdeki belgeler</div><div class="display-6">{{ stats.archived }}</div>
+    <a class="small" href="{% url 'documents:archive_list' %}">Arşive git</a></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat-card shadow-sm"><div class="card-body">
+    <div class="text-muted small">Benim belgelerim</div><div class="display-6">{{ stats.mine }}</div>
+    <a class="small" href="{% url 'documents:list' %}?owner=me">Göster</a></div></div></div>
+  <div class="col-6 col-lg-3"><div class="card stat-card shadow-sm"><div class="card-body">
+    <div class="text-muted small">Kategoriler</div><div class="display-6">{{ stats.categories }}</div>
+    <a class="small" href="{% url 'documents:category_list' %}">Kategoriler</a></div></div></div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white d-flex justify-content-between">
+        <strong>Son güncellenen belgeler</strong>
+        <form class="d-flex" method="get" action="{% url 'documents:list' %}">
+          <input class="form-control form-control-sm me-2" name="q" placeholder="Hızlı arama...">
+          <button class="btn btn-sm btn-outline-primary"><i class="bi bi-search"></i></button>
+        </form>
+      </div>
+      <ul class="list-group list-group-flush">
+        {% for doc in recent_documents %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <i class="bi {{ doc.latest_ext|file_icon }}"></i>
+            <a class="doc-title" href="{% url 'documents:detail' doc.pk %}">{{ doc.title }}</a>
+            <div class="small text-muted">{{ doc.document_no }} · {{ doc.category.full_path }} · {{ doc.owner }}</div>
+          </div>
+          <span class="small text-muted text-nowrap">{{ doc.updated_at|date:"d.m.Y H:i" }}</span>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">Henüz görüntüleyebileceğiniz belge yok.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-white"><strong>Kategoriye göre dağılım</strong></div>
+      <ul class="list-group list-group-flush">
+        {% for row in by_category %}
+        <li class="list-group-item d-flex justify-content-between">{{ row.category__name }}<span class="badge text-bg-primary">{{ row.total }}</span></li>
+        {% empty %}<li class="list-group-item text-muted">Veri yok.</li>{% endfor %}
+      </ul>
+    </div>
+    {% if dys_perms.can_view_audit %}
+    <div class="card shadow-sm mb-3">
+      <div class="card-body small">
+        <div><strong>Depolama kullanımı:</strong> {{ storage_bytes|filesizeformat }}</div>
+        <div><strong>Çöp kutusunda:</strong> <a href="{% url 'documents:trash' %}">{{ trashed_count }} belge</a></div>
+      </div>
+    </div>
+    <div class="card shadow-sm">
+      <div class="card-header bg-white d-flex justify-content-between"><strong>Son işlemler</strong><a class="small" href="{% url 'audit:log_list' %}">Tümü</a></div>
+      <ul class="list-group list-group-flush small">
+        {% for log in recent_activity %}
+        <li class="list-group-item"><span class="text-muted">{{ log.created_at|date:"d.m H:i" }}</span> <strong>{{ log.username|default:"-" }}</strong> {{ log.get_action_display }} {% if log.object_repr %}<span class="text-muted">— {{ log.object_repr|truncatechars:40 }}</span>{% endif %}</li>
+        {% empty %}<li class="list-group-item text-muted">Kayıt yok.</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

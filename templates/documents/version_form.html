@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Yeni sürüm yükle{% endblock %}
+{% block content %}
+<div class="row"><div class="col-lg-6">
+  <h1 class="h4 mb-1">Yeni sürüm yükle</h1>
+  <p class="text-muted">{{ document.document_no }} – {{ document.title }}</p>
+  <div class="card shadow-sm"><div class="card-body">
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      {% include "includes/form_fields.html" %}
+      <p class="small text-muted">Önceki sürümler silinmez; sürüm geçmişinden her zaman erişilebilir.</p>
+      <button class="btn btn-primary">Yükle</button>
+      <a class="btn btn-link" href="{% url 'documents:detail' document.pk %}">Vazgeç</a>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/dropzone.js' %}"></script>{% endblock %}

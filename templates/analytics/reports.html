@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+{% load static l10n %}
+{% block title %}Raporlar - {{ dys_app_name }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+  <div>
+    <h1 class="h4 mb-0">Yönetim raporları</h1>
+    <div class="small text-muted">
+      {% if scope_department %}<strong>{{ scope_department.name }}</strong> birimi{% else %}Tüm kurum{% endif %}
+      · {{ since|date:"d.m.Y" }} – {{ today|date:"d.m.Y" }}
+    </div>
+  </div>
+  <form method="get" class="d-flex flex-wrap gap-2 align-items-end">
+    <div><label class="form-label small mb-1" for="{{ form.days.id_for_label }}">Dönem</label>{{ form.days }}</div>
+    {% if form.department %}<div><label class="form-label small mb-1" for="{{ form.department.id_for_label }}">Birim</label>{{ form.department }}</div>{% endif %}
+    <button class="btn btn-primary btn-sm">Uygula</button>
+  </form>
+</div>
+
+{# --- Özet göstergeler --- #}
+<div class="row g-3 mb-3">
+  {% for tile in kpi_tiles %}
+  <div class="col-6 col-md-3"><div class="card stat-card shadow-sm h-100"><div class="card-body">
+    <div class="text-muted small">{{ tile.label }}</div>
+    <div class="h3 mb-0 fw-semibold">{{ tile.value }}</div>
+    {% if tile.note %}<div class="small text-muted">{{ tile.note }}</div>{% endif %}
+  </div></div></div>
+  {% endfor %}
+</div>
+
+{# --- Aylık eğilim --- #}
+<div class="row g-3 mb-3">
+  <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h6 mb-0">Aylık yeni belge</h2>
+    <div class="small text-muted mb-2">Son 12 ay · toplam {{ monthly_new.total }} · sistem kullanımı artıyor mu?</div>
+    {% include "analytics/_bar_chart.html" with chart=monthly_new unit="belge" title="Aylık yeni belge" %}
+  </div></div></div>
+  <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h6 mb-0">Aylık belge erişimi</h2>
+    <div class="small text-muted mb-2">Görüntüleme + önizleme + indirme · son 12 ay · toplam {{ monthly_access.total }}</div>
+    {% include "analytics/_bar_chart.html" with chart=monthly_access unit="erişim" title="Aylık belge erişimi" %}
+  </div></div></div>
+</div>
+
+{# --- En çok kullanılanlar ve yoğunluk --- #}
+<div class="row g-3 mb-3">
+  <div class="col-lg-6"><div class="card shadow-sm h-100">
+    <div class="card-header bg-white"><strong>En çok kullanılan belgeler</strong> <span class="small text-muted">(dönem içinde)</span></div>
+    <div class="table-responsive"><table class="table table-sm mb-0">
+      <thead class="table-light"><tr><th>Belge</th><th class="text-end">Erişim</th><th class="text-end">İndirme</th></tr></thead>
+      <tbody>
+      {% for row in top_documents %}
+        <tr>
+          <td><a href="{% url 'documents:detail' row.doc.pk %}">{{ row.doc.title|truncatechars:50 }}</a>
+            <div class="small text-muted">{{ row.doc.document_no }} · {{ row.doc.category.full_path }}</div></td>
+          <td class="text-end">{{ row.total }}</td><td class="text-end">{{ row.downloads }}</td>
+        </tr>
+      {% empty %}<tr><td colspan="3" class="text-muted text-center py-3">Bu dönemde belge erişimi yok.</td></tr>{% endfor %}
+      </tbody>
+    </table></div>
+  </div></div>
+  <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h6 mb-0">Kullanım yoğunluğu</h2>
+    <div class="small text-muted mb-2">
+      Haftanın günü × saat, tüm işlemler.
+      {% if heatmap.peak %}En yoğun: <strong>{{ heatmap.peak.day }} {{ heatmap.peak.hour }}:00–{{ heatmap.peak.hour|add:1 }}:00</strong> ({{ heatmap.peak.value }} işlem).{% endif %}
+    </div>
+    <div class="heatmap" role="img" aria-label="Haftanın günü ve saate göre işlem sayısı ısı haritası">
+      {% for row in heatmap.rows %}
+      <div class="heatmap-row">
+        <div class="heatmap-label">{{ row.label }}</div>
+        {% for c in row.cells %}<div class="heatmap-cell" style="background: {{ c.color }}" data-tip="{{ row.label }} {{ c.hour }}:00–{{ c.hour|add:1 }}:00 · {{ c.value }} işlem" tabindex="0"></div>{% endfor %}
+      </div>
+      {% endfor %}
+      <div class="heatmap-row heatmap-hours">
+        <div class="heatmap-label"></div>
+        {% for c in heatmap.rows.0.cells %}<div class="heatmap-hour">{% if c.hour|divisibleby:3 %}{{ c.hour }}{% endif %}</div>{% endfor %}
+      </div>
+    </div>
+    <div class="d-flex align-items-center gap-1 small text-muted mt-2">
+      <span>Az</span>{% for s in heatmap.legend %}<span class="heatmap-swatch" style="background: {{ s.color }}"></span>{% endfor %}<span>Çok (en fazla {{ heatmap.max }})</span>
+    </div>
+  </div></div></div>
+</div>
+
+{# --- Arşivleme ve saklama --- #}
+<div class="row g-3 mb-3">
+  <div class="col-lg-6"><div class="card shadow-sm h-100">
+    <div class="card-header bg-white">
+      <strong>Kullanılmayan belgeler</strong>
+      <span class="badge text-bg-secondary ms-1">{{ unused.count }}</span>
+      <div class="small text-muted">{{ unused_after_days }} günden eski ve bu sürede hiç açılmamış aktif belgeler; arşivlemeye aday.</div>
+    </div>
+    <ul class="list-group list-group-flush small">
+      {% for doc in unused.items %}
+      <li class="list-group-item d-flex justify-content-between"><a href="{% url 'documents:detail' doc.pk %}">{{ doc.title|truncatechars:55 }}</a><span class="text-muted text-nowrap">{{ doc.created_at|date:"d.m.Y" }}</span></li>
+      {% empty %}<li class="list-group-item text-muted">Kullanılmayan belge yok.</li>{% endfor %}
+    </ul>
+  </div></div>
+  <div class="col-lg-6"><div class="card shadow-sm h-100">
+    <div class="card-header bg-white">
+      <strong>Saklama süresi</strong>
+      <div class="small">
+        <span class="me-3"><i class="bi bi-exclamation-octagon-fill status-critical"></i> Süresi dolmuş: <strong>{{ retention.expired }}</strong></span>
+        <span><i class="bi bi-hourglass-split status-warning"></i> {{ retention.warning_days }} gün içinde dolacak: <strong>{{ retention.soon }}</strong></span>
+      </div>
+      <div class="small text-muted">Süresi dolan arşiv belgeleri imha veya yeniden değerlendirme için gözden geçirilmelidir.</div>
+    </div>
+    <ul class="list-group list-group-flush small">
+      {% for doc in retention.items %}
+      <li class="list-group-item d-flex justify-content-between">
+        <a href="{% url 'documents:detail' doc.pk %}">{{ doc.title|truncatechars:50 }}</a>
+        <span class="text-nowrap">{% if doc.retention_until < today %}<i class="bi bi-exclamation-octagon-fill status-critical"></i> Doldu{% else %}<i class="bi bi-hourglass-split status-warning"></i>{% endif %} {{ doc.retention_until|date:"d.m.Y" }}</span>
+      </li>
+      {% empty %}<li class="list-group-item text-muted">Yakında süresi dolacak arşiv belgesi yok.</li>{% endfor %}
+    </ul>
+  </div></div>
+</div>
+
+{# --- Güvenlik ve sınıflandırma --- #}
+<div class="row g-3 mb-3">
+  <div class="col-lg-6"><div class="card shadow-sm h-100">
+    <div class="card-header bg-white"><strong>Güvenlik</strong> <span class="small text-muted">(dönem içinde)</span></div>
+    <div class="card-body small">
+      <div class="row">
+        <div class="col-6">
+          <div><i class="bi bi-shield-exclamation status-serious"></i> Başarısız giriş: <strong>{{ security.failed_logins }}</strong></div>
+          <ul class="list-unstyled mt-2 mb-0">{% for r in security.top_failed %}<li class="d-flex justify-content-between"><span>{{ r.username|default:"(boş)" }}</span><span>{{ r.n }}</span></li>{% empty %}<li class="text-muted">Yok</li>{% endfor %}</ul>
+        </div>
+        <div class="col-6">
+          <div><i class="bi bi-slash-circle status-serious"></i> Yetkisiz erişim denemesi: <strong>{{ security.access_denied }}</strong></div>
+          <ul class="list-unstyled mt-2 mb-0">{% for r in security.top_denied %}<li class="d-flex justify-content-between"><span>{{ r.username|default:"(anonim)" }}</span><span>{{ r.n }}</span></li>{% empty %}<li class="text-muted">Yok</li>{% endfor %}</ul>
+        </div>
+      </div>
+      <a class="d-inline-block mt-3" href="{% url 'audit:log_list' %}?action=LOGIN_FAILED">İşlem kayıtlarında incele</a>
+    </div>
+  </div></div>
+  <div class="col-lg-6"><div class="card shadow-sm h-100"><div class="card-body">
+    <h2 class="h6 mb-0">Kategoriye göre aktif belge</h2>
+    <div class="small text-muted mb-2">İlk 8 kategori</div>
+    {% for c in categories %}
+    <div class="hbar-row" data-tip="{{ c.category__name }}: {{ c.n }} belge" tabindex="0">
+      <div class="hbar-label text-truncate">{{ c.category__name }}</div>
+      <div class="hbar-track"><div class="hbar" style="width: {{ c.width|unlocalize }}%"></div></div>
+      <div class="hbar-value">{{ c.n }}</div>
+    </div>
+    {% empty %}<div class="text-muted small">Veri yok.</div>{% endfor %}
+    {% if revised %}
+    <div class="small mt-3"><strong>En çok revize edilen kategoriler</strong> <span class="text-muted">(dönemde yeni sürüm)</span>:
+      {% for r in revised %}{{ r.document__category__name }} ({{ r.n }}){% if not forloop.last %}, {% endif %}{% endfor %}
+    </div>
+    {% endif %}
+  </div></div></div>
+</div>
+
+{% if departments %}
+<div class="card shadow-sm mb-3">
+  <div class="card-header bg-white"><strong>Birim karşılaştırması</strong> <span class="small text-muted">(yeni belge ve erişim: dönem içinde)</span></div>
+  <div class="table-responsive"><table class="table table-sm mb-0 align-middle">
+    <thead class="table-light"><tr><th>Birim</th><th style="width: 40%">Aktif belge</th><th class="text-end">Yeni belge</th><th class="text-end">Erişim</th></tr></thead>
+    <tbody>
+    {% for d in departments %}
+      <tr>
+        <td><a href="?days={{ days }}&department={{ d.dept.pk }}">{{ d.dept.name }}</a></td>
+        <td><div class="hbar-row mb-0" data-tip="{{ d.dept.name }}: {{ d.active }} aktif belge" tabindex="0"><div class="hbar-track"><div class="hbar" style="width: {{ d.width|unlocalize }}%"></div></div><div class="hbar-value">{{ d.active }}</div></div></td>
+        <td class="text-end">{{ d.new }}</td><td class="text-end">{{ d.accesses }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endif %}
+<div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/charts.js' %}"></script>{% endblock %}

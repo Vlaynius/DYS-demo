@@ -1,0 +1,4 @@
+Django>=5.2,<5.3
+whitenoise>=6.8,<7
+waitress>=3.0,<4
+coverage>=7.6,<8

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Profilim{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-6">
+    <h1 class="h4 mb-3">Profilim</h1>
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <dl class="row mb-0">
+          <dt class="col-sm-4">Kullanıcı adı</dt><dd class="col-sm-8">{{ user.username }}</dd>
+          <dt class="col-sm-4">Rol</dt><dd class="col-sm-8">{{ user.get_role_display }}</dd>
+          <dt class="col-sm-4">Birim</dt><dd class="col-sm-8">{{ user.department|default:"-" }}</dd>
+          <dt class="col-sm-4">Son giriş</dt><dd class="col-sm-8">{{ user.last_login|date:"d.m.Y H:i"|default:"-" }}</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <form method="post">{% csrf_token %}
+          {% include "includes/form_fields.html" %}
+          <button class="btn btn-primary">Kaydet</button>
+          <a class="btn btn-outline-secondary" href="{% url 'accounts:password_change' %}">Şifre değiştir</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

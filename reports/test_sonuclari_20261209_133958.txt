@@ -1,0 +1,342 @@
+DYS otomatik test raporu
+Tarih           : 09.12.2026 13:39:59
+İşletim sistemi : Windows-11-10.0.26300-SP0
+İşlemci         : AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD
+Python          : 3.15.3
+Django          : 5.2.20
+Veritabanı      : sqlite3 3.53.4
+
+----------------------------------------------------------------------
+>> Django sistem kontrolü
+----------------------------------------------------------------------
+System check identified no issues (0 silenced).
+
+----------------------------------------------------------------------
+>> Model / migration tutarlılık kontrolü
+----------------------------------------------------------------------
+No changes detected
+
+----------------------------------------------------------------------
+>> Birim ve entegrasyon testleri
+----------------------------------------------------------------------
+Found 111 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: analytics, core, messages, staticfiles
+  Apply all migrations: accounts, admin, audit, auth, contenttypes, documents, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying audit.0001_initial... OK
+  Applying documents.0001_initial... OK
+  Applying documents.0002_document_search_text... OK
+  Applying documents.0003_category_department... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+test_tc_kg_01_successful_login (accounts.tests.AuthenticationTests.test_tc_kg_01_successful_login)
+TC-KG-01: Doğru bilgilerle giriş; panele yönlendirme ve giriş kaydı. ... ok
+test_tc_kg_02_failed_login_logged (accounts.tests.AuthenticationTests.test_tc_kg_02_failed_login_logged)
+TC-KG-02: Hatalı şifre; giriş yapılmaz, başarısız deneme kaydedilir. ... ok
+test_tc_kg_03_brute_force_lockout (accounts.tests.AuthenticationTests.test_tc_kg_03_brute_force_lockout)
+TC-KG-03: 5 hatalı denemeden sonra doğru şifre ile bile giriş geçici olarak engellenir. ... ok
+test_tc_kg_04_inactive_user_cannot_login (accounts.tests.AuthenticationTests.test_tc_kg_04_inactive_user_cannot_login)
+TC-KG-04: Pasif kullanıcı giriş yapamaz. ... ok
+test_tc_kg_05_logout_requires_post_and_is_logged (accounts.tests.AuthenticationTests.test_tc_kg_05_logout_requires_post_and_is_logged)
+TC-KG-05: Çıkış yalnızca POST ile yapılır ve kaydedilir. ... ok
+test_tc_kg_06_password_change (accounts.tests.AuthenticationTests.test_tc_kg_06_password_change)
+TC-KG-06: Kullanıcı kendi şifresini değiştirir. ... ok
+test_tc_kg_07_weak_password_rejected (accounts.tests.AuthenticationTests.test_tc_kg_07_weak_password_rejected)
+TC-KG-07: Zayıf şifre (kısa / yaygın / yalnızca rakam) kabul edilmez. ... ok
+test_tc_kk_01_admin_creates_user (accounts.tests.UserManagementTests.test_tc_kk_01_admin_creates_user)
+TC-KK-01: Sistem yöneticisi rol ve birim atayarak kullanıcı oluşturur. ... ok
+test_tc_kk_02_admin_cannot_deactivate_self (accounts.tests.UserManagementTests.test_tc_kk_02_admin_cannot_deactivate_self)
+TC-KK-02: Yönetici kendi hesabını pasifleştiremez / yetkisini düşüremez. ... ok
+test_tc_kk_03_admin_changes_role (accounts.tests.UserManagementTests.test_tc_kk_03_admin_changes_role)
+TC-KK-03: Rol değişikliği anında yetkilere yansır. ... ok
+test_tc_kk_04_superuser_is_always_admin (accounts.tests.UserManagementTests.test_tc_kk_04_superuser_is_always_admin)
+TC-KK-04: Django süper kullanıcısı otomatik olarak sistem yöneticisi rolü alır. ... ok
+test_tc_kk_05_role_capabilities (accounts.tests.UserManagementTests.test_tc_kk_05_role_capabilities)
+TC-KK-05: Rol yetenek tablosu. ... ok
+test_tc_kk_06_admin_sets_password (accounts.tests.UserManagementTests.test_tc_kk_06_admin_sets_password)
+TC-KK-06: Yönetici kullanıcıya yeni şifre atar. ... ok
+test_tc_kk_07_department_crud (accounts.tests.UserManagementTests.test_tc_kk_07_department_crud)
+TC-KK-07: Birim oluşturma (kod büyük harfe çevrilir). ... ok
+test_tc_rp_01_access_control (analytics.tests.ReportTests.test_tc_rp_01_access_control)
+TC-RP-01: Raporlar sayfasına sistem yöneticisi ve birim yöneticisi erişir; personel/okuyucu 403. ... ok
+test_tc_rp_02_manager_report_is_department_scoped (analytics.tests.ReportTests.test_tc_rp_02_manager_report_is_department_scoped)
+TC-RP-02: Birim yöneticisinin raporu yalnızca kendi biriminin belgelerini ve erişimlerini içerir. ... ok
+test_tc_rp_03_admin_report_and_department_comparison (analytics.tests.ReportTests.test_tc_rp_03_admin_report_and_department_comparison)
+TC-RP-03: Sistem yöneticisi tüm kurumu ve birim karşılaştırmasını görür; birime süzebilir. ... ok
+test_tc_rp_04_unused_and_retention (analytics.tests.ReportTests.test_tc_rp_04_unused_and_retention)
+TC-RP-04: 1 yıldır açılmayan eski belgeler ve saklama süresi dolan/dolacak arşiv belgeleri bulunur. ... ok
+test_tc_rp_05_trends_and_heatmap (analytics.tests.ReportTests.test_tc_rp_05_trends_and_heatmap)
+TC-RP-05: Aylık eğilim ve kullanım yoğunluğu doğru hesaplanır; dönem dışı kayıtlar sayılmaz. ... ok
+test_tc_rp_06_helpers (analytics.tests.ReportTests.test_tc_rp_06_helpers)
+TC-RP-06: Yardımcı hesaplar: ay listesi yıl geçişi ve ısı haritası renk basamakları. ... ok
+test_tc_rp_07_page_renders_with_table_views (analytics.tests.ReportTests.test_tc_rp_07_page_renders_with_table_views)
+TC-RP-07: Sayfa grafikleri, bilgi kutusu betiğini ve erişilebilir tablo görünümünü içerir. ... ok
+test_tc_rp_08_fast_time_grouping_matches_django (analytics.tests.ReportTests.test_tc_rp_08_fast_time_grouping_matches_django)
+TC-RP-08: SQLite hızlı zaman gruplaması (ay, gün, saat) Django'nun standart saat dilimi ... ok
+test_tc_ik_01_logs_are_immutable (audit.tests.AuditLogTests.test_tc_ik_01_logs_are_immutable)
+TC-IK-01: İşlem kayıtları değiştirilemez ve silinemez. ... ok
+test_tc_ik_02_log_survives_user_deletion (audit.tests.AuditLogTests.test_tc_ik_02_log_survives_user_deletion)
+TC-IK-02: Kullanıcı silinse de kayıt ve kullanıcı adı korunur. ... ok
+test_tc_ik_03_audit_screen_restricted (audit.tests.AuditLogTests.test_tc_ik_03_audit_screen_restricted)
+TC-IK-03: İşlem kayıtları ekranına personel ve okuyucu erişemez; deneme kaydedilir. ... ok
+test_tc_ik_04_filter_by_action (audit.tests.AuditLogTests.test_tc_ik_04_filter_by_action)
+TC-IK-04: İşlem türüne göre filtreleme. ... ok
+test_tc_ik_05_csv_export (audit.tests.AuditLogTests.test_tc_ik_05_csv_export)
+TC-IK-05: CSV dışa aktarma (Excel uyumlu UTF-8 BOM ve Türkçe başlıklar). ... ok
+test_tc_ik_06_document_lifecycle_fully_logged (audit.tests.AuditLogTests.test_tc_ik_06_document_lifecycle_fully_logged)
+TC-IK-06: Bir belgenin yaşam döngüsündeki tüm işlemler iz kaydında görünür. ... ok
+test_tc_ik_07_manager_sees_only_own_department (audit.tests.AuditLogTests.test_tc_ik_07_manager_sees_only_own_department)
+TC-IK-07: Birim yöneticisi yalnızca kendi birimiyle ilgili kayıtları görür (ekran ve CSV). ... ok
+test_tc_ik_08_update_logs_old_and_new_values (audit.tests.AuditLogTests.test_tc_ik_08_update_logs_old_and_new_values)
+TC-IK-08: Güncelleme kayıtları eski → yeni değerleri tutar ve ekranda okunur gösterilir. ... ok
+test_tc_ik_09_details_are_escaped (audit.tests.AuditLogTests.test_tc_ik_09_details_are_escaped)
+TC-IK-09: Kayıt ayrıntıları ekrana basılırken HTML kaçışlanır (depolanmış XSS engeli). ... ok
+test_tc_yk_02_benchmark_runs_and_cleans_up (core.tests.BenchmarkCommandTests.test_tc_yk_02_benchmark_runs_and_cleans_up)
+TC-YK-02: Performans ölçüm komutu rapor üretir ve sentetik verileri siler. ... ok
+test_tc_yk_01_seed_demo_is_idempotent (core.tests.SeedDemoTests.test_tc_yk_01_seed_demo_is_idempotent)
+TC-YK-01: Demo verisi komutu tekrar çalıştırıldığında kayıtları çoğaltmaz. ... ok
+test_tc_ds_01_manager_archives_with_retention (documents.tests.test_archive.ArchiveTests.test_tc_ds_01_manager_archives_with_retention)
+TC-DS-01: Birim yöneticisi belgeyi arşivler; saklama süresi kategoriden hesaplanır. ... ok
+test_tc_ds_02_staff_cannot_archive (documents.tests.test_archive.ArchiveTests.test_tc_ds_02_staff_cannot_archive)
+TC-DS-02: Personel (belge sahibi olsa da) arşivleme yapamaz. ... ok
+test_tc_ds_03_archived_document_is_read_only (documents.tests.test_archive.ArchiveTests.test_tc_ds_03_archived_document_is_read_only)
+TC-DS-03: Arşivdeki belge düzenlenemez, sürüm eklenemez, silinemez. ... ok
+test_tc_ds_04_unarchive (documents.tests.test_archive.ArchiveTests.test_tc_ds_04_unarchive)
+TC-DS-04: Arşivden çıkarma. ... ok
+test_tc_ds_05_get_request_not_allowed (documents.tests.test_archive.ArchiveTests.test_tc_ds_05_get_request_not_allowed)
+TC-DS-05: Durum değiştiren işlemler GET ile yapılamaz (CSRF koruması için yalnızca POST). ... ok
+test_tc_ds_06_retention_leap_year (documents.tests.test_archive.ArchiveTests.test_tc_ds_06_retention_leap_year)
+TC-DS-06: 29 Şubat'tan itibaren saklama süresi hesaplaması. ... ok
+test_tc_ds_07_owner_moves_to_trash (documents.tests.test_archive.TrashTests.test_tc_ds_07_owner_moves_to_trash)
+TC-DS-07: Sahibi belgeyi çöp kutusuna taşır; belge listeden kalkar, yönetici görür. ... ok
+test_tc_ds_08_admin_restores (documents.tests.test_archive.TrashTests.test_tc_ds_08_admin_restores)
+TC-DS-08: Sistem yöneticisi çöp kutusundan geri yükler. ... ok
+test_tc_ds_09_purge_removes_records_and_files (documents.tests.test_archive.TrashTests.test_tc_ds_09_purge_removes_records_and_files)
+TC-DS-09: Kalıcı silme veritabanı kayıtlarını ve diskteki dosyaları siler; iz kaydı kalır. ... ok
+test_tc_ds_10_purge_only_from_trash (documents.tests.test_archive.TrashTests.test_tc_ds_10_purge_only_from_trash)
+TC-DS-10: Çöp kutusunda olmayan belge kalıcı silinemez. ... ok
+test_tc_ds_11_manager_cannot_purge (documents.tests.test_archive.TrashTests.test_tc_ds_11_manager_cannot_purge)
+TC-DS-11: Birim yöneticisi kalıcı silme yapamaz (çöp kutusundaki belgeyi göremez). ... ok
+test_tc_kt_01_manager_creates_category (documents.tests.test_categories.CategoryTests.test_tc_kt_01_manager_creates_category)
+TC-KT-01: Birim yöneticisi alt kategori oluşturur. ... ok
+test_tc_kt_02_staff_cannot_manage_categories (documents.tests.test_categories.CategoryTests.test_tc_kt_02_staff_cannot_manage_categories)
+TC-KT-02: Personel kategori oluşturamaz. ... ok
+test_tc_kt_03_duplicate_root_name_rejected (documents.tests.test_categories.CategoryTests.test_tc_kt_03_duplicate_root_name_rejected)
+TC-KT-03: Aynı seviyede aynı adlı kategori (büyük/küçük harf duyarsız) oluşturulamaz. ... ok
+test_tc_kt_04_cycle_prevented (documents.tests.test_categories.CategoryTests.test_tc_kt_04_cycle_prevented)
+TC-KT-04: Kategori kendi alt kategorisinin altına taşınamaz (döngü engeli). ... ok
+test_tc_kt_05_delete_rules (documents.tests.test_categories.CategoryTests.test_tc_kt_05_delete_rules)
+TC-KT-05: Belge/alt kategori içeren kategori silinemez; boş kategori silinir. ... ok
+test_tc_kt_06_descendant_ids (documents.tests.test_categories.CategoryTests.test_tc_kt_06_descendant_ids)
+TC-KT-06: Alt kategori ağacı tek sorguyla doğru hesaplanır. ... ok
+test_tc_kt_07_category_tree_page (documents.tests.test_categories.CategoryTests.test_tc_kt_07_category_tree_page)
+TC-KT-07: Kategori ağacı sayfası hiyerarşiyi gösterir. ... ok
+test_tc_kt_08_category_dropdown_is_hierarchical (documents.tests.test_categories.CategoryTests.test_tc_kt_08_category_dropdown_is_hierarchical)
+TC-KT-08: Kategori seçim listesi ağaç düzeninde (üst kategori, hemen altında alt kategorileri). ... ok
+test_tc_kb_01_category_list_by_department (documents.tests.test_category_access.CategoryDepartmentAccessTests.test_tc_kb_01_category_list_by_department)
+TC-KB-01: Kategori listesinde ortak kategoriler + yalnızca kendi biriminin kategorileri görünür. ... ok
+test_tc_kb_02_upload_form_only_offers_allowed_categories (documents.tests.test_category_access.CategoryDepartmentAccessTests.test_tc_kb_02_upload_form_only_offers_allowed_categories)
+TC-KB-02: Belge yükleme ve filtre listelerinde başka birimin kategorileri çıkmaz. ... ok
+test_tc_kb_03_upload_to_other_department_category_rejected (documents.tests.test_category_access.CategoryDepartmentAccessTests.test_tc_kb_03_upload_to_other_department_category_rejected)
+TC-KB-03: Form elle değiştirilip başka birimin kategorisi gönderilse de belge oluşturulmaz. ... ok
+test_tc_kb_04_manager_cannot_edit_other_or_shared_categories (documents.tests.test_category_access.CategoryDepartmentAccessTests.test_tc_kb_04_manager_cannot_edit_other_or_shared_categories)
+TC-KB-04: Birim yöneticisi başka birimin kategorisini göremez (404), ortak kategoriyi düzenleyemez (403). ... ok
+test_tc_kb_05_manager_categories_belong_to_own_department (documents.tests.test_category_access.CategoryDepartmentAccessTests.test_tc_kb_05_manager_categories_belong_to_own_department)
+TC-KB-05: Birim yöneticisinin oluşturduğu kategori otomatik olarak kendi birimine bağlanır. ... ok
+test_tc_kb_06_child_inherits_parent_department (documents.tests.test_category_access.CategoryDepartmentAccessTests.test_tc_kb_06_child_inherits_parent_department)
+TC-KB-06: Birime bağlı kategorinin alt kategorisi aynı birime ait olur; farklı birim seçilemez. ... ok
+test_tc_kb_07_reading_is_still_governed_by_confidentiality (documents.tests.test_category_access.CategoryDepartmentAccessTests.test_tc_kb_07_reading_is_still_governed_by_confidentiality)
+TC-KB-07: Belgenin okunması gizlilik düzeyine bağlıdır: İK kategorisindeki "kurum geneli" belge ... ok
+test_tc_kb_08_edit_keeps_current_category_valid (documents.tests.test_category_access.CategoryDepartmentAccessTests.test_tc_kb_08_edit_keeps_current_category_valid)
+TC-KB-08: Belge düzenlenirken mevcut kategorisi (artık seçilemese bile) geçerli kalır. ... ok
+test_tc_by_08_upload_forms_have_dropzone (documents.tests.test_category_access.DropzoneMarkupTests.test_tc_by_08_upload_forms_have_dropzone)
+TC-BY-08: Yükleme ve sürüm formlarında sürükle-bırak alanı ve betiği bulunur. ... ok
+test_tc_yt_06_edit_matrix (documents.tests.test_permissions.EditPermissionTests.test_tc_yt_06_edit_matrix)
+TC-YT-06: Düzenleme yetkisi: sahip, birim yöneticisi, sistem yöneticisi. ... ok
+test_tc_yt_07_archived_document_not_editable (documents.tests.test_permissions.EditPermissionTests.test_tc_yt_07_archived_document_not_editable)
+TC-YT-07: Arşivdeki belge kimse tarafından düzenlenemez. ... ok
+test_tc_yt_08_edit_view_forbidden_for_colleague (documents.tests.test_permissions.EditPermissionTests.test_tc_yt_08_edit_view_forbidden_for_colleague)
+TC-YT-08: Aynı birimdeki başka personel belgeyi görebilir ama düzenleyemez (403). ... ok
+test_tc_yt_09_viewer_cannot_upload (documents.tests.test_permissions.EditPermissionTests.test_tc_yt_09_viewer_cannot_upload)
+TC-YT-09: Okuyucu rolü belge yükleyemez. ... ok
+test_tc_yt_10_admin_pages_forbidden_for_non_admin (documents.tests.test_permissions.EditPermissionTests.test_tc_yt_10_admin_pages_forbidden_for_non_admin)
+TC-YT-10: Yönetim ekranları yalnızca sistem yöneticisine açıktır. (İşlem kayıtları ve ... ok
+test_tc_yt_11_anonymous_redirected_to_login (documents.tests.test_permissions.EditPermissionTests.test_tc_yt_11_anonymous_redirected_to_login)
+TC-YT-11: Oturum açmamış kullanıcı giriş sayfasına yönlendirilir. ... ok
+test_tc_yt_01_visibility_matrix (documents.tests.test_permissions.VisibilityMatrixTests.test_tc_yt_01_visibility_matrix)
+TC-YT-01: Rol/birim/gizlilik matrisine göre görünürlük. ... ok
+test_tc_yt_02_unauthorized_detail_returns_404_and_is_logged (documents.tests.test_permissions.VisibilityMatrixTests.test_tc_yt_02_unauthorized_detail_returns_404_and_is_logged)
+TC-YT-02: Yetkisiz belge URL'si ile erişim (IDOR) engellenir ve kayda geçer. ... ok
+test_tc_yt_03_authorized_detail_ok (documents.tests.test_permissions.VisibilityMatrixTests.test_tc_yt_03_authorized_detail_ok)
+TC-YT-03: Yetkili kullanıcı belge detayını görür, görüntüleme kaydı oluşur. ... ok
+test_tc_yt_04_trashed_documents_hidden_from_non_admin (documents.tests.test_permissions.VisibilityMatrixTests.test_tc_yt_04_trashed_documents_hidden_from_non_admin)
+TC-YT-04: Çöp kutusundaki belgeyi yalnızca sistem yöneticisi görür. ... ok
+test_tc_yt_05_inactive_user_sees_nothing (documents.tests.test_permissions.VisibilityMatrixTests.test_tc_yt_05_inactive_user_sees_nothing)
+TC-YT-05: Pasif kullanıcı hiçbir belgeyi göremez. ... ok
+test_tc_ar_01_search_by_title (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_01_search_by_title)
+TC-AR-01: Başlıkta arama. ... ok
+test_tc_ar_02_search_by_description (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_02_search_by_description)
+TC-AR-02: Açıklamada arama. ... ok
+test_tc_ar_03_search_by_tag (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_03_search_by_tag)
+TC-AR-03: Etiket adında arama. ... ok
+test_tc_ar_04_search_by_file_name (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_04_search_by_file_name)
+TC-AR-04: Yüklenen dosyanın orijinal adında arama. ... ok
+test_tc_ar_05_search_by_document_number (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_05_search_by_document_number)
+TC-AR-05: Belge numarası ile arama. ... ok
+test_tc_ar_06_multiple_terms_are_combined_with_and (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_06_multiple_terms_are_combined_with_and)
+TC-AR-06: Çok kelimeli aramada tüm kelimeler eşleşmelidir (VE). ... ok
+test_tc_ar_07_no_duplicate_rows (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_07_no_duplicate_rows)
+TC-AR-07: Hem başlık hem etiket eşleşse de belge listede bir kez görünür. ... ok
+test_tc_ar_08_category_filter_includes_subcategories (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_08_category_filter_includes_subcategories)
+TC-AR-08: Üst kategori filtresi alt kategorideki belgeleri de getirir. ... ok
+test_tc_ar_09_file_type_filter (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_09_file_type_filter)
+TC-AR-09: Dosya türüne göre filtreleme. ... ok
+test_tc_ar_10_date_filter (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_10_date_filter)
+TC-AR-10: Tarih aralığına göre filtreleme. ... ok
+test_tc_ar_11_search_respects_permissions (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_11_search_respects_permissions)
+TC-AR-11: Arama sonuçları yetki kurallarına uyar (gizli belge sızmaz). ... ok
+test_tc_ar_12_owner_and_tag_filter (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_12_owner_and_tag_filter)
+TC-AR-12: 'Yalnızca benim' ve etiket filtresi. ... ok
+test_tc_ar_13_archived_documents_listed_separately (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_13_archived_documents_listed_separately)
+TC-AR-13: Arşivlenen belge aktif listede değil, arşiv listesinde görünür. ... ok
+test_tc_ar_14_sorting (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_14_sorting)
+TC-AR-14: Başlığa göre sıralama. ... ok
+test_tc_ar_15_invalid_filter_values_do_not_crash (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_15_invalid_filter_values_do_not_crash)
+TC-AR-15: Geçersiz filtre değerleri sistem hatasına yol açmaz. ... ok
+test_tc_ar_16_pagination_keeps_filters (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_16_pagination_keeps_filters)
+TC-AR-16: Sayfalama bağlantıları arama kriterlerini korur. ... ok
+test_tc_ar_17_turkish_case_and_character_insensitive (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_17_turkish_case_and_character_insensitive)
+TC-AR-17: Türkçe büyük/küçük harf ve karakter duyarsız arama (İ/i, I/ı, Ş/ş, ö/o ...). ... ok
+test_tc_ar_18_search_index_follows_changes (documents.tests.test_search.SearchAndFilterTests.test_tc_ar_18_search_index_follows_changes)
+TC-AR-18: Başlık, etiket ve yeni sürüm dosya adı değiştiğinde arama hemen güncellenir. ... ok
+test_allowed_extensions_setting (documents.tests.test_upload.SamplePdfTests.test_allowed_extensions_setting)
+Çalıştırılabilir ve betik içerebilen türler (exe, svg, html) izinli listede yoktur. ... ok
+test_generated_pdf_has_valid_xref_offsets (documents.tests.test_upload.SamplePdfTests.test_generated_pdf_has_valid_xref_offsets)
+Demo/test PDF üreticisinin çapraz başvuru tablosu doğru ofsetleri gösterir. ... ok
+test_tc_by_01_valid_pdf_upload (documents.tests.test_upload.UploadTests.test_tc_by_01_valid_pdf_upload)
+TC-BY-01: Geçerli PDF yükleme; belge no, sürüm, özet, saklama adı ve kayıt kontrolü. ... ok
+test_tc_by_02_disallowed_extension_rejected (documents.tests.test_upload.UploadTests.test_tc_by_02_disallowed_extension_rejected)
+TC-BY-02: İzin verilmeyen uzantı (.exe) reddedilir. ... ok
+test_tc_by_03_spoofed_extension_rejected (documents.tests.test_upload.UploadTests.test_tc_by_03_spoofed_extension_rejected)
+TC-BY-03: Uzantısı .pdf yapılmış çalıştırılabilir dosya içerik imzasından yakalanır. ... ok
+test_tc_by_04_oversized_file_rejected (documents.tests.test_upload.UploadTests.test_tc_by_04_oversized_file_rejected)
+TC-BY-04: Boyut sınırını aşan dosya reddedilir. ... ok
+test_tc_by_05_empty_file_rejected (documents.tests.test_upload.UploadTests.test_tc_by_05_empty_file_rejected)
+TC-BY-05: Boş dosya reddedilir. ... ok
+test_tc_by_06_text_with_binary_content_rejected (documents.tests.test_upload.UploadTests.test_tc_by_06_text_with_binary_content_rejected)
+TC-BY-06: İkili veri içeren .txt dosyası reddedilir. ... ok
+test_tc_by_07_required_fields (documents.tests.test_upload.UploadTests.test_tc_by_07_required_fields)
+TC-BY-07: Başlık ve kategori zorunludur. ... ok
+test_tc_gr_01_download_returns_exact_file (documents.tests.test_upload.VersionAndDownloadTests.test_tc_gr_01_download_returns_exact_file)
+TC-GR-01: İndirilen dosya yüklenen dosyayla bayt bayt aynıdır. ... ok
+test_tc_gr_02_inline_preview (documents.tests.test_upload.VersionAndDownloadTests.test_tc_gr_02_inline_preview)
+TC-GR-02: PDF önizleme satır içi (inline) sunulur ve aynı kaynaklı iframe'e izin verilir. ... ok
+test_tc_gr_03_turkish_filename_in_download_header (documents.tests.test_upload.VersionAndDownloadTests.test_tc_gr_03_turkish_filename_in_download_header)
+TC-GR-03: Türkçe karakterli dosya adı indirmede bozulmadan iletilir (RFC 5987). ... ok
+test_tc_gr_04_download_unauthorized (documents.tests.test_upload.VersionAndDownloadTests.test_tc_gr_04_download_unauthorized)
+TC-GR-04: Başka birimin kullanıcısı birim içi belgeyi indiremez. ... ok
+test_tc_gr_05_version_of_other_document_not_reachable (documents.tests.test_upload.VersionAndDownloadTests.test_tc_gr_05_version_of_other_document_not_reachable)
+TC-GR-05: Başka belgenin sürüm numarası URL'de kullanılarak dosyaya ulaşılamaz. ... ok
+test_tc_gr_06_duplicate_content_warning (documents.tests.test_upload.VersionAndDownloadTests.test_tc_gr_06_duplicate_content_warning)
+TC-GR-06: Aynı içerik ikinci kez yüklendiğinde kullanıcı uyarılır. ... ok
+test_tc_gr_07_missing_file_on_disk_returns_404 (documents.tests.test_upload.VersionAndDownloadTests.test_tc_gr_07_missing_file_on_disk_returns_404)
+TC-GR-07: Dosya diskten silinmişse sistem hata vermeden 404 döner. ... ok
+test_tc_sr_01_new_version_increments_and_keeps_history (documents.tests.test_upload.VersionAndDownloadTests.test_tc_sr_01_new_version_increments_and_keeps_history)
+TC-SR-01: Yeni sürüm yükleme; numara artar, eski sürüm korunur. ... ok
+test_tc_sr_02_version_upload_forbidden_for_viewer (documents.tests.test_upload.VersionAndDownloadTests.test_tc_sr_02_version_upload_forbidden_for_viewer)
+TC-SR-02: Okuyucu aynı birimdeki belgeye sürüm ekleyemez. ... ok
+test_tc_yk_03_backup_creates_consistent_copy (core.tests.BackupCommandTests.test_tc_yk_03_backup_creates_consistent_copy)
+TC-YK-03: Yedek, bütünlük kontrolünden geçen veritabanı kopyası ve belge arşivi içerir. ... ok
+test_python_lower_is_not_enough (documents.tests.test_text.NormalizeSearchTests.test_python_lower_is_not_enough)
+Python'un lower() fonksiyonunun Türkçe için yetersiz olduğunu belgeleyen test. ... ok
+test_tc_ar_19_turkish_normalization (documents.tests.test_text.NormalizeSearchTests.test_tc_ar_19_turkish_normalization)
+TC-AR-19: Türkçe metin normalleştirme kuralları. ... ok
+
+----------------------------------------------------------------------
+Ran 111 tests in 2.809s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+
+----------------------------------------------------------------------
+>> Kod kapsamı (coverage)
+----------------------------------------------------------------------
+Name                                         Stmts   Miss  Cover
+----------------------------------------------------------------
+accounts\__init__.py                             0      0   100%
+accounts\admin.py                               13      0   100%
+accounts\apps.py                                 4      0   100%
+accounts\decorators.py                          15      0   100%
+accounts\forms.py                               52      3    94%
+accounts\management\__init__.py                  0      0   100%
+accounts\management\commands\__init__.py         0      0   100%
+accounts\management\commands\seed_demo.py       54      2    96%
+accounts\models.py                              53      0   100%
+accounts\urls.py                                 5      0   100%
+accounts\views.py                              101     17    83%
+analytics\__init__.py                            0      0   100%
+analytics\apps.py                                5      0   100%
+analytics\services.py                          116      1    99%
+analytics\sqlfuncs.py                           29      3    90%
+analytics\urls.py                                4      0   100%
+analytics\views.py                              23      0   100%
+audit\__init__.py                                0      0   100%
+audit\admin.py                                  14      3    79%
+audit\apps.py                                    6      0   100%
+audit\models.py                                 52      1    98%
+audit\scope.py                                  19      2    89%
+audit\services.py                               59      3    95%
+audit\signals.py                                15      0   100%
+audit\urls.py                                    4      0   100%
+audit\views.py                                  68      5    93%
+core\__init__.py                                 0      0   100%
+core\apps.py                                     4      0   100%
+core\context_processors.py                       7      0   100%
+core\forms.py                                   13      0   100%
+core\management\__init__.py                      0      0   100%
+core\management\commands\__init__.py             0      0   100%
+core\management\commands\backup.py              46      3    93%
+core\templatetags\__init__.py                    0      0   100%
+core\templatetags\dys_tags.py                   46      4    91%
+documents\__init__.py                            0      0   100%
+documents\admin.py                              23      0   100%
+documents\apps.py                                6      0   100%
+documents\filters.py                            55      2    96%
+documents\forms.py                             124      1    99%
+documents\management\__init__.py                 0      0   100%
+documents\management\commands\__init__.py        0      0   100%
+documents\management\commands\benchmark.py     160      0   100%
+documents\models.py                            114      1    99%
+documents\permissions.py                        50      2    96%
+documents\sample_files.py                       23      0   100%
+documents\services.py                          104      5    95%
+documents\signals.py                            29      3    90%
+documents\text.py                               13      0   100%
+documents\urls.py                                4      0   100%
+documents\views.py                             230     10    96%
+----------------------------------------------------------------
+TOTAL                                         1762     71    96%

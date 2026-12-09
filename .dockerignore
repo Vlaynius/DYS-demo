@@ -1,0 +1,15 @@
+.git
+.env
+__pycache__/
+*.pyc
+db.sqlite3
+data/
+yedekler/
+media/
+staticfiles/
+reports/
+backups/
+.venv/
+venv/
+.coverage
+htmlcov/

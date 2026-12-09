@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Bulunamadı{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <i class="bi bi-question-octagon display-1 text-secondary"></i>
+  <h1 class="h3 mt-3">Aradığınız sayfa veya belge bulunamadı</h1>
+  <p class="text-muted">Belge silinmiş olabilir ya da görüntüleme yetkiniz olmayabilir.</p>
+  <a href="{% url 'documents:dashboard' %}" class="btn btn-outline-primary">Panele dön</a>
+</div>
+{% endblock %}

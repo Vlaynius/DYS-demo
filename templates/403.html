@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Erişim engellendi{% endblock %}
+{% block content %}
+<div class="text-center py-5">
+  <i class="bi bi-shield-lock display-1 text-danger"></i>
+  <h1 class="h3 mt-3">Bu işlem için yetkiniz yok</h1>
+  <p class="text-muted">Deneme işlem kayıtlarına yazıldı. Yetki gerekiyorsa sistem yöneticinize başvurun.</p>
+  <a href="{% url 'documents:dashboard' %}" class="btn btn-outline-primary">Panele dön</a>
+</div>
+{% endblock %}

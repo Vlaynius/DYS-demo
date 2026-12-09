@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="row"><div class="col-lg-7">
+  <h1 class="h4 mb-3">{{ title }}</h1>
+  <div class="card shadow-sm"><div class="card-body">
+    <form method="post" enctype="multipart/form-data">{% csrf_token %}
+      {% include "includes/form_fields.html" %}
+      <div class="alert alert-light border small">
+        <strong>Gizlilik düzeyleri:</strong>
+        <em>Kurum geneli</em> – tüm kullanıcılar görür;
+        <em>Birim içi</em> – yalnızca biriminizdeki kullanıcılar görür;
+        <em>Gizli</em> – yalnızca siz, birim yöneticiniz ve sistem yöneticisi görür.
+      </div>
+      <button class="btn btn-primary">Kaydet</button>
+      <a class="btn btn-link" href="{% if document %}{% url 'documents:detail' document.pk %}{% else %}{% url 'documents:list' %}{% endif %}">Vazgeç</a>
+    </form>
+  </div></div>
+</div></div>
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/dropzone.js' %}"></script>{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Kategoriler{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h4 mb-0">Kategoriler</h1>
+  {% if dys_perms.can_manage_categories %}
+  <a class="btn btn-primary btn-sm" href="{% url 'documents:category_create' %}"><i class="bi bi-plus"></i> Yeni kategori</a>
+  {% endif %}
+</div>
+<div class="card shadow-sm">
+  <table class="table table-hover mb-0">
+    <thead class="table-light"><tr><th>Kategori</th><th>Birim</th><th>Belge sayısı</th><th>Saklama süresi</th><th>Durum</th>{% if dys_perms.can_manage_categories %}<th></th>{% endif %}</tr></thead>
+    <tbody>
+    {% for c in categories %}
+      <tr>
+        <td>
+          <span class="category-indent" style="width: {% widthratio c.depth 1 24 %}px"></span>
+          <i class="bi {% if c.depth == 0 %}bi-folder-fill text-warning{% else %}bi-folder2{% endif %}"></i>
+          <a href="{% url 'documents:list' %}?category={{ c.pk }}">{{ c.name }}</a>
+          {% if c.description %}<div class="small text-muted" style="margin-left: {% widthratio c.depth 1 24 %}px">{{ c.description }}</div>{% endif %}
+        </td>
+        <td>{% if c.department %}<span class="badge text-bg-info">{{ c.department.name }}</span>{% else %}<span class="text-muted small">Kurum geneli</span>{% endif %}</td>
+        <td>{{ c.document_count }}</td>
+        <td>{% if c.retention_years %}{{ c.retention_years }} yıl{% else %}<span class="text-muted">Süresiz</span>{% endif %}</td>
+        <td>{% if c.is_active %}<span class="badge text-bg-success">Aktif</span>{% else %}<span class="badge text-bg-secondary">Pasif</span>{% endif %}</td>
+        {% if dys_perms.can_manage_categories %}
+        <td class="text-end text-nowrap">
+          {% if c.can_manage %}
+          <a class="btn btn-sm btn-outline-secondary" href="{% url 'documents:category_edit' c.pk %}">Düzenle</a>
+          <a class="btn btn-sm btn-outline-danger" href="{% url 'documents:category_delete' c.pk %}">Sil</a>
+          {% endif %}
+        </td>
+        {% endif %}
+      </tr>
+    {% empty %}
+      <tr><td colspan="6" class="text-center text-muted py-4">Henüz kategori tanımlanmamış.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

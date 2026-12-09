@@ -1,0 +1,3 @@
+# İsteğe bağlı: PostgreSQL ile çalıştırmak için (kurumsal/üretim ortamı)
+-r requirements.txt
+psycopg[binary]>=3.2,<3.4
